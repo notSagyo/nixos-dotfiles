@@ -1,0 +1,10 @@
+#!/bin/bash
+
+APP_NAME="$(basename "$1")"
+APP_ID="org.omarchy.$APP_NAME"
+
+echo "${*}"
+LAUNCH_COMMAND="sg-launch-tui ${*}"
+echo command: $LAUNCH_COMMAND
+
+exec omarchy-launch-or-focus "$APP_ID" "$LAUNCH_COMMAND"

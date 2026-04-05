@@ -1,0 +1,11 @@
+#!/usr/bin/env bash
+
+# The file Nautilus double-clicked
+FILE="$1"
+
+# The directory that file is in
+DIR="$(dirname "$FILE")"
+
+# Load all images in that directory and focus the chosen one
+exec imv -n "$FILE" "$DIR"/*
+

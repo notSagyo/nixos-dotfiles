@@ -1,0 +1,3 @@
+#!/bin/bash
+
+sg-launch-or-focus-tui spotify_player uwsm-app -- tmux new-session -A -s spot 'spotify_player'

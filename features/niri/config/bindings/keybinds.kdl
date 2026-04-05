@@ -1,0 +1,42 @@
+include "./launch.kdl"
+include "./tiling.kdl"
+
+binds { // ────────────── Keybindings ────────────── https://github.com/YaLTeR/niri/wiki/Configuration:-Key-Bindings
+  // ─── noctalia-shell keybinds ───
+  // https://docs.noctalia.dev/getting-started/keybinds/
+  // MOD+XF86PowerOff                    hotkey-overlay-title="Lock Screen: noctalia lock" { spawn-sh "noctalia-shell ipc call lockScreen lock"; }
+
+  // ─── Brightness Controls ───
+  XF86MONBRIGHTNESSUP                 { spawn "noctalia-shell" "ipc" "call" "brightness" "increase"; }
+  XF86MONBRIGHTNESSDOWN               { spawn "noctalia-shell" "ipc" "call" "brightness" "decrease"; }
+
+  MOD+SHIFT+ESCAPE                    { show-hotkey-overlay; }
+
+  // ─── Audio Controls ───
+  // If using noctalia shell
+  // XF86AUDIORAISEVOLUME                allow-when-locked=true { spawn-sh "qs -c noctalia-shell ipc call volume increase"; }
+  // XF86AUDIOLOWERVOLUME                allow-when-locked=true { spawn-sh "qs -c noctalia-shell ipc call volume decrease"; }
+  // XF86AUDIOMUTE                       allow-when-locked=true { spawn-sh "qs -c noctalia-shell ipc call volume muteOutput"; }
+  // XF86AUDIOMICMUTE                    allow-when-locked=true { spawn-sh "qs -c noctalia-shell ipc call volume muteInput"; }
+
+  // Else volume keys mappings for PipeWire & WirePlumber.
+  XF86AUDIORAISEVOLUME                allow-when-locked=true { spawn-sh "wpctl set-volume @DEFAULT_AUDIO_SINK@ 0.05+ -l 1.5"; }
+  XF86AUDIOLOWERVOLUME                allow-when-locked=true { spawn-sh "wpctl set-volume @DEFAULT_AUDIO_SINK@ 0.05-"; }
+  XF86AUDIOMUTE                       allow-when-locked=true { spawn-sh "wpctl set-mute @DEFAULT_AUDIO_SINK@ toggle"; }
+  XF86AUDIOMICMUTE                    allow-when-locked=true { spawn-sh "wpctl set-mute @DEFAULT_AUDIO_SOURCE@ toggle"; }
+
+  // ─── Screenshots ───
+  CTRL+SHIFT+1                        { screenshot; }
+  CTRL+SHIFT+2                        { screenshot-screen; }
+  CTRL+SHIFT+3                        { screenshot-window; }
+
+  // ─── Emergency Escape Key ───
+  // Use this when a fullscreen app blocks your keybinds.
+  // It disables any active keyboard shortcut inhibitor, restoring control.
+  MOD+CAPS_LOCK                       allow-inhibiting=false { toggle-keyboard-shortcuts-inhibit; }
+
+  // ─── Exit / Power ───
+  CTRL+ALT+DELETE                     { quit; } // Also quits Niri
+  MOD+SHIFT+P                         { power-off-monitors; } // Turn off screens (useful for OLED or privacy)
+  MOD+O                               repeat=false { toggle-overview; }
+}

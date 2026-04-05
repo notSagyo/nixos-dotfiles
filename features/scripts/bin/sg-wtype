@@ -1,0 +1,17 @@
+#!/bin/bash
+
+sleep 0.05
+wtype -M ctrl -k a -m ctrl
+sleep 0.05
+wtype -M ctrl -k x -m ctrl
+sleep 0.05
+
+tmp="/tmp/wtype_vim"
+wl-paste -n >"$tmp"
+
+ghostty --class=org.omarchy.wtype_vim -e fish -lc "wl-paste -n | nvim -u ~/.config/nvim/wtype.lua -n '$tmp'"
+
+wl-copy -n <"$tmp"
+sleep 0.05
+wtype -M ctrl -k v -m ctrl
+rm -f "$tmp"

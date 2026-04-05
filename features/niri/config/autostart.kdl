@@ -1,0 +1,7 @@
+// ────────────── Startup Applications ──────────────
+// https://github.com/YaLTeR/niri/wiki/Configuration:-Miscellaneous#spawn-sh-at-startup
+
+spawn-at-startup "dbus-update-activation-environment" "--systemd" "WAYLAND_DISPLAY" "XDG_CURRENT_DESKTOP=niri" "PATH" // Required for ghostty
+spawn-at-startup "xwayland-satellite" // Only if X11 apps needed, required for Discord
+spawn-sh-at-startup "/usr/lib/polkit-kde-authentication-agent-1" // Polkit
+spawn-sh-at-startup "noctalia-shell"

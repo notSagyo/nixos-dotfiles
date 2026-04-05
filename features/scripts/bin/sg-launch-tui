@@ -1,0 +1,21 @@
+#!/bin/bash
+
+XDG_TERMINAL_ID="$(xdg-terminal-exec --print-id 2>/dev/null || true)"
+
+echo "${*}"
+
+if [ "$#" -eq 1 ]; then
+  ARGS=("$1")
+else
+  ARGS=("${@:2}")
+fi
+
+case "$XDG_TERMINAL_ID" in
+  org.wezfurlong.wezterm.desktop)
+    exec setsid uwsm-app -- wezterm start --class "org.omarchy.$(basename "$1")" -- "${ARGS[@]}"
+    ;;
+  *)
+    exec setsid uwsm-app -- xdg-terminal-exec --app-id="org.omarchy.$(basename "$1")" -e "${ARGS[@]}"
+    ;;
+esac
+

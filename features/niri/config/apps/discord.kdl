@@ -1,0 +1,11 @@
+window-rule {
+  match app-id="vesktop|discord|discord-ptb|discord-canary"
+  open-on-workspace "4"
+  open-maximized true
+}
+
+spawn-sh-at-startup "vesktop || discord || discord-ptb || discord-canary"
+
+binds {
+  MOD+D { spawn "sh" "-c" "vesktop || discord || discord-ptb || discord-canary"; }
+}

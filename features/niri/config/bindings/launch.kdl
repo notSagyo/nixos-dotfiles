@@ -1,0 +1,11 @@
+binds {
+  // ─── Applications ───
+  MOD+RETURN                          hotkey-overlay-title="Open Terminal: Ghostty" { spawn "ghostty"; }
+  MOD+CTRL+ALT+RETURN                 hotkey-overlay-title="Open Terminal: Alacritty" { spawn "alacritty"; }
+  MOD+CTRL+RETURN                     hotkey-overlay-title="Open App Launcher: noctalia launcher" { spawn-sh "qs -c noctalia-shell ipc call launcher toggle"; }
+  MOD+Q                               hotkey-overlay-title="Open Browser: firefox" { spawn "zen-beta"; }
+  MOD+E                               hotkey-overlay-title="Open Explorer: yazi" { spawn-sh "$TERMINAL -e yazi"; }
+
+  // Please choose your own file manager.
+  MOD+SHIFT+E                               hotkey-overlay-title="File Manager: Nautilus" { spawn "nautilus"; }
+}

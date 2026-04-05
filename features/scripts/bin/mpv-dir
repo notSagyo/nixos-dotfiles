@@ -1,0 +1,18 @@
+#!/usr/bin/env bash
+
+FILE="$1"
+DIR="$(dirname "$FILE")"
+
+# Build playlist with all files, but move clicked file to the start
+mapfile -t FILES < <(printf "%s\n" "$DIR"/*.{mp4,mkv,webm,avi,mpg,mov} 2>/dev/null)
+
+# Reorder: clicked file first
+PLAYLIST=("$FILE")
+for f in "${FILES[@]}"; do
+    [[ "$f" = "$FILE" ]] && continue
+    PLAYLIST+=("$f")
+done
+
+exec mpv --force-window=immediate "${PLAYLIST[@]}"
+
+

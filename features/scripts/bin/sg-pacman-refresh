@@ -1,0 +1,5 @@
+#!/bin/bash
+
+sudo reflector --protocol https --latest 20 --sort rate --save /etc/pacman.d/mirrorlist
+sudo pacman -Syy
+

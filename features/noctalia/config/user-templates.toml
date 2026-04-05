@@ -1,0 +1,17 @@
+[config]
+
+[templates]
+
+# User-defined templates
+# Add your custom templates below
+# Example:
+# [templates.myapp]
+# input_path = "~/.config/noctalia/templates/myapp.css"
+# output_path = "~/.config/myapp/theme.css"
+# post_hook = "myapp --reload-theme"
+
+# Remove this section and add your own templates
+#[templates.placeholder]
+#input_path = "/nix/store/kmdl01jrksnnxf9156zvfaz438c6c37p-noctalia-shell-2026-03-19_16c6181/share/noctalia-shell/Assets/Templates/noctalia.json"
+#output_path = "/home/sagyo/.cache/noctalia/placeholder.json"
+
