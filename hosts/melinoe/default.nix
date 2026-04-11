@@ -3,6 +3,7 @@
   imports = [
     ./hardware-configuration.nix
     ../common/default.nix
+    ../../features/niri/system.nix
   ];
 
   # Use the systemd-boot EFI boot loader.

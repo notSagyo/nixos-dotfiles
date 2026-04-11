@@ -1,8 +1,7 @@
 { ... }:
 {
   imports = [
-    ../../features/niri/default.nix
+    ../common/home.nix
+    ../../features/niri/home.nix
   ];
-
-  features.niri.enable = true;
 }

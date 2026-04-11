@@ -10,7 +10,7 @@ binds { // ────────────── Keybindings ────�
   XF86MONBRIGHTNESSUP                 { spawn "noctalia-shell" "ipc" "call" "brightness" "increase"; }
   XF86MONBRIGHTNESSDOWN               { spawn "noctalia-shell" "ipc" "call" "brightness" "decrease"; }
 
-  MOD+SHIFT+ESCAPE                    { show-hotkey-overlay; }
+  MOD+SHIFT+SLASH                     { show-hotkey-overlay; }
 
   // ─── Audio Controls ───
   // If using noctalia shell

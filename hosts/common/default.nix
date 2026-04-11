@@ -62,6 +62,7 @@
     _7zz-rar
     gh
     tealdeer
+    tree
     wget
     xdg-desktop-portal-gnome
     xdg-desktop-portal-gtk

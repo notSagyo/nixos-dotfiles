@@ -41,10 +41,7 @@
               allowUnfree = true;
             };
           };
-          modules = [
-            ./hosts/common/home.nix
-            ./hosts/melinoe/home.nix
-          ];
+          modules = [ ./hosts/melinoe/home.nix ];
         };
       };
     };
