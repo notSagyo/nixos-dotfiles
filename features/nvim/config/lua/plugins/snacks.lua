@@ -53,8 +53,11 @@ return {
     },
     picker = {
       sources = {
+        files = {
+          hidden = true,
+        },
         explorer = {
-          hidden = false,
+          hidden = true,
           trash = true,
           cycle = true,
           auto_close = true,

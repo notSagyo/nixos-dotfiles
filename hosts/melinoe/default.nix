@@ -3,48 +3,51 @@
   imports = [
     ./hardware-configuration.nix
     ../common/default.nix
-    ../../features/niri/system.nix
+    ../../features/niri
   ];
 
-  # Use the systemd-boot EFI boot loader.
   boot.loader.systemd-boot.enable = true;
   boot.loader.efi.canTouchEfiVariables = true;
 
-  # Networking
-  networking.hostName = "melinoe"; # Define your hostname.
+  networking.hostName = "melinoe";
   networking.networkmanager.enable = true;
-  # networking.wireless.enable = true;  # Enables wireless support via wpa_supplicant.
 
-  # Some programs need SUID wrappers, can be configured further or are
-  # stared in user sessions.
-  # programs.mtr.enable = true;
-  # programs.gnupg.agent = {
-  #   enable = true;
-  #   enableSSHSupport = true;
-  # };
+  services = {
+    upower.enable = true;
 
-  # Services
-  services.power-profiles-daemon.enable = true;
-  services.upower.enable = true;
+    tlp = {
+      enable = true;
+      pd.enable = true;
 
-  # Enable the OpenSSH daemon.
-  # services.openssh.enable = true;
+      settings = {
+        # Default profiles.
+        TLP_AUTO_SWITCH = 0;
+        TLP_DEFAULT_MODE = "SAV";
 
-  # Open ports in the firewall.
-  # networking.firewall.allowedTCPPorts = [ ... ];
-  # networking.firewall.allowedUDPPorts = [ ... ];
-  # Or disable the firewall altogether.
-  # networking.firewall.enable = false;
+        PLATFORM_PROFILE_ON_AC = "balanced";
+        PLATFORM_PROFILE_ON_BAT = "low-power";
+        PLATFORM_PROFILE_ON_SAVE = "low-power";
 
-  # This value determines the NixOS release from which the default
-  # settings for stateful data, like file locations and database versions
-  # on your system were taken. It‘s perfectly fine and recommended to leave
-  # this value at the release version of the first install of this system.
-  # Before changing this value read the documentation for this option
-  # (e.g. man configuration.nix or on https://nixos.org/nixos/options.html).
-  system.stateVersion = "25.11"; # Did you read the comment?
+        # CPU settings.
+        CPU_SCALING_GOVERNOR_ON_AC = "performance";
+        CPU_SCALING_GOVERNOR_ON_BAT = "powersave";
+        CPU_SCALING_GOVERNOR_ON_SAV = "powersave";
 
-  hardware.graphics = {
-    enable = true;
+        CPU_ENERGY_PERF_POLICY_ON_AC = "balance_performance";
+        CPU_ENERGY_PERF_POLICY_ON_BAT = "balance_power";
+        CPU_ENERGY_PERF_POLICY_ON_SAV = "power";
+
+        CPU_BOOST_ON_AC = 1;
+        CPU_BOOST_ON_BAT = 0;
+        CPU_BOOST_ON_SAV = 0;
+
+        # Disable screen modifications that improve battery usage.
+        AMDGPU_ABM_LEVEL_ON_AC = 0;
+        AMDGPU_ABM_LEVEL_ON_BAT = 1;
+        AMDGPU_ABM_LEVEL_ON_SAV = 1;
+      };
+    };
   };
+
+  system.stateVersion = "25.11";
 }

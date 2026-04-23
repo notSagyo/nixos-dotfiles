@@ -1,10 +1,20 @@
-{ pkgs, ... }:
+{
+  config,
+  pkgs,
+  ...
+}:
 {
   imports = [
-    ../../features/fish/default.nix
-    ../../features/scripts/default.nix
+    ./options.nix
+    ../../features/fish
+    ../../features/ghostty
+    ../../features/mpv
+    ../../features/nvim
+    ../../features/scripts
+    ../../features/yazi
   ];
 
+  # DATE & TIME
   time.timeZone = "America/Argentina/Buenos_Aires";
   i18n.defaultLocale = "en_US.UTF-8";
   i18n.extraLocaleSettings = {
@@ -19,18 +29,17 @@
     LC_TIME = "es_AR.UTF-8";
   };
 
-  # Shared User Account
-  # Define a user account. Don't forget to set a password with ‘passwd’.
-  users.users.sagyo = {
+  # USERS
+  users.users.${config.user} = {
     isNormalUser = true;
-    description = "SAGYO";
+    description = config.user;
     extraGroups = [
       "networkmanager"
       "wheel"
     ];
   };
 
-  # Shared Nix Settings
+  # NIX & NIXPKGS CONFIG
   nix.settings.experimental-features = [
     "nix-command"
     "flakes"
@@ -42,47 +51,9 @@
     TERMINAL = "ghostty";
   };
 
-  # Configure keymap in X11
-  services.xserver.xkb = {
-    layout = "us";
-    variant = "";
-  };
-
-  services.pipewire = {
-    enable = true;
-    alsa.enable = true;
-    alsa.support32Bit = true;
-    pulse.enable = true;
-  };
-
-  # Shared core software
-  # List packages installed in system profile. To search, run:
-  # $ nix search wget
-  environment.systemPackages = with pkgs; [
-    _7zz-rar
-    gh
-    tealdeer
-    tree
-    wget
-    xdg-desktop-portal-gnome
-    xdg-desktop-portal-gtk
-  ];
-
-  programs = {
-    git.enable = true;
-    tmux.enable = true;
-
-    neovim = {
-      enable = true;
-      defaultEditor = true;
-      vimAlias = true;
-      viAlias = true;
-    };
-  };
-
+  # FONTS
   fonts = {
     enableDefaultPackages = true;
-
     packages = with pkgs; [
       dejavu_fonts
       liberation_ttf
@@ -91,7 +62,6 @@
       noto-fonts-color-emoji
       nerd-fonts.jetbrains-mono
     ];
-
     fontconfig = {
       enable = true;
       defaultFonts = {
@@ -100,5 +70,45 @@
         serif = [ "DejaVu Serif" ];
       };
     };
+  };
+
+  # SERVICES
+  services = {
+    pipewire = {
+      enable = true;
+      alsa.enable = true;
+      alsa.support32Bit = true;
+      pulse.enable = true;
+    };
+    xserver.xkb = {
+      layout = "us";
+      variant = "";
+    };
+
+    # Not needed
+    speechd.enable = false;
+  };
+
+  # PKGS
+  environment.systemPackages = with pkgs; [
+    wget
+    xdg-desktop-portal-gnome
+    xdg-desktop-portal-gtk
+  ];
+
+  # PROGRAMS
+  programs = {
+    git.enable = true;
+    steam.enable = true;
+    tmux.enable = true;
+
+    # Not needed
+    nano.enable = false;
+  };
+
+  # HOME-MANAGER
+  home-manager = {
+    extraSpecialArgs = { inherit (config) user; };
+    users.${config.user} = import ./home.nix;
   };
 }

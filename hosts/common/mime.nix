@@ -9,12 +9,6 @@
       "image/gif" = [ "imv.desktop" ];
       "image/webp" = [ "imv.desktop" ];
 
-      # Video Player (mpv)
-      "video/mp4" = [ "mpv.desktop" ];
-      "video/x-matroska" = [ "mpv.desktop" ]; # .mkv
-      "video/webm" = [ "mpv.desktop" ];
-      "video/quicktime" = [ "mpv.desktop" ]; # .mov
-
       # Browser (zen)
       "x-scheme-handler/http" = [ "zen-beta.desktop" ];
       "x-scheme-handler/https" = [ "zen-beta.desktop" ];

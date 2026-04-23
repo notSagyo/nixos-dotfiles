@@ -1,5 +1,5 @@
 {
-  description = "Main flake";
+  description = "Main flake - Integrated Home Manager";
 
   inputs = {
     nixpkgs.url = "github:NixOS/nixpkgs/nixos-unstable";
@@ -22,27 +22,21 @@
       self,
       nixpkgs,
       home-manager,
-      zen-browser,
       ...
     }@inputs:
     {
       nixosConfigurations.melinoe = nixpkgs.lib.nixosSystem {
         system = "x86_64-linux";
         specialArgs = { inherit inputs; };
-        modules = [ ./hosts/melinoe ];
-      };
 
-      homeConfigurations = {
-        "melinoe" = home-manager.lib.homeManagerConfiguration {
-          extraSpecialArgs = { inherit inputs; };
-          pkgs = import nixpkgs {
-            system = "x86_64-linux";
-            config = {
-              allowUnfree = true;
-            };
-          };
-          modules = [ ./hosts/melinoe/home.nix ];
-        };
+        modules = [
+          ./hosts/melinoe
+          home-manager.nixosModules.home-manager
+          {
+            home-manager.useGlobalPkgs = true;
+            home-manager.extraSpecialArgs = { inherit inputs; };
+          }
+        ];
       };
     };
 }

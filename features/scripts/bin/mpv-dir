@@ -9,10 +9,8 @@ mapfile -t FILES < <(printf "%s\n" "$DIR"/*.{mp4,mkv,webm,avi,mpg,mov} 2>/dev/nu
 # Reorder: clicked file first
 PLAYLIST=("$FILE")
 for f in "${FILES[@]}"; do
-    [[ "$f" = "$FILE" ]] && continue
-    PLAYLIST+=("$f")
+  [[ "$f" = "$FILE" ]] && continue
+  PLAYLIST+=("$f")
 done
 
 exec mpv --force-window=immediate "${PLAYLIST[@]}"
-
-

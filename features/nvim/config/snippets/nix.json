@@ -1,0 +1,10 @@
+{
+  "module": {
+    "prefix": "feature",
+    "body": [
+      "{ config, ... }: {",
+      "  home-manager.users.${config.user} = { config, ... }: {\n  };",
+      "}"
+    ]
+  }
+}
