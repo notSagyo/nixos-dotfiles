@@ -1,9 +1,10 @@
 return {
   {
     "neovim/nvim-lspconfig",
-     opts = {
+    opts = {
       servers = {
-        nil_ls = { mason = false, },
+        nil_ls = { mason = false },
+        vtsls = { mason = false },
       },
     },
   },

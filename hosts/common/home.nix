@@ -3,8 +3,7 @@
   config,
   pkgs,
   ...
-}:
-{
+}: {
   imports = [
     ./options.nix
     ./mime.nix
@@ -15,8 +14,8 @@
   home.username = config.user;
   home.homeDirectory = "/home/${config.user}";
   home.stateVersion = "25.11";
-  home.file = { };
-  home.sessionVariables = { };
+  home.file = {};
+  home.sessionVariables = {};
   home.sessionPath = [
     "$HOME/.local/bin"
   ];
@@ -24,9 +23,9 @@
   # FONTS
   fonts.fontconfig = {
     defaultFonts = {
-      monospace = [ "JetBrainsMono Nerd Font" ];
-      sansSerif = [ "DejaVu Sans" ];
-      serif = [ "DejaVu Serif" ];
+      monospace = ["JetBrainsMono Nerd Font"];
+      sansSerif = ["DejaVu Sans"];
+      serif = ["DejaVu Serif"];
     };
   };
 

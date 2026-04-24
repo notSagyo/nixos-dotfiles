@@ -19,7 +19,9 @@ return {
       less = { "prettier" },
       yaml = { "prettier" },
       markdown = { "markdownlint-cli2" },
+      nix = { "alejandra" },
     },
+
     formatters = {
       ["markdownlint-cli2"] = {
         args = {
@@ -29,6 +31,7 @@ return {
           "$FILENAME",
         },
       },
+
       prettier = {
         prepend_args = function()
           if vim.bo.ft == "jsonc" then

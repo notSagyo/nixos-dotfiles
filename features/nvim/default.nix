@@ -1,28 +1,42 @@
-{ config, pkgs, ... }:
 {
+  config,
+  pkgs,
+  lib,
+  ...
+}: {
   environment.sessionVariables = {
     EDITOR = "nvim";
   };
 
-  home-manager.users.${config.user} =
-    { config, osConfig, ... }:
-    {
-      home.packages = with pkgs; [
-        markdownlint-cli2
-        nil
+  home-manager.users.${config.user} = {config, ...}: {
+    programs.neovim = {
+      enable = true;
+      defaultEditor = true;
+      vimAlias = true;
+      viAlias = true;
+      withNodeJs = false;
+      withPython3 = false;
+      withRuby = false;
+
+      extraPackages = [
+        pkgs.alejandra
+        pkgs.clang
+        pkgs.eslint
+        pkgs.markdownlint-cli2
+        pkgs.nil
+        pkgs.prettier
+        pkgs.stylua
+        pkgs.tree-sitter
+        pkgs.typescript
+        pkgs.typescript-language-server
+        pkgs.vtsls
       ];
 
-      programs.neovim = {
-        enable = true;
-        defaultEditor = true;
-        vimAlias = true;
-        viAlias = true;
-        withNodeJs = false;
-        withPython3 = false;
-        withRuby = false;
-      };
-
-      xdg.configFile."nvim".source =
-        config.lib.file.mkOutOfStoreSymlink "/home/${config.user}/.dotfiles/features/nvim/config/";
+      plugins = [pkgs.vimPlugins.nvim-treesitter.withAllGrammars];
     };
+
+    xdg.configFile."nvim/init.lua".enable = lib.mkForce false;
+    xdg.configFile."nvim".source =
+      config.lib.file.mkOutOfStoreSymlink "/home/${config.user}/.dotfiles/features/nvim/config/";
+  };
 }

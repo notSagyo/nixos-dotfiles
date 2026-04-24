@@ -1,5 +1,4 @@
-{ ... }:
-{
+{...}: {
   imports = [
     ./hardware-configuration.nix
     ../common/default.nix
@@ -11,6 +10,9 @@
 
   networking.hostName = "melinoe";
   networking.networkmanager.enable = true;
+
+  # TODO: Remove if DL speed improves from nix official cache.
+  nix.settings.substituters = ["https://aseipp-nix-cache.global.ssl.fastly.net"];
 
   services = {
     upower.enable = true;

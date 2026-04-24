@@ -2,8 +2,7 @@
   config,
   pkgs,
   ...
-}:
-{
+}: {
   imports = [
     ./options.nix
     ../../features/fish
@@ -11,6 +10,7 @@
     ../../features/mpv
     ../../features/nvim
     ../../features/scripts
+    ../../features/starship
     ../../features/yazi
   ];
 
@@ -65,9 +65,9 @@
     fontconfig = {
       enable = true;
       defaultFonts = {
-        monospace = [ "JetBrainsMono Nerd Font" ];
-        sansSerif = [ "DejaVu Sans" ];
-        serif = [ "DejaVu Serif" ];
+        monospace = ["JetBrainsMono Nerd Font"];
+        sansSerif = ["DejaVu Sans"];
+        serif = ["DejaVu Serif"];
       };
     };
   };
@@ -108,7 +108,7 @@
 
   # HOME-MANAGER
   home-manager = {
-    extraSpecialArgs = { inherit (config) user; };
+    extraSpecialArgs = {inherit (config) user;};
     users.${config.user} = import ./home.nix;
   };
 }
