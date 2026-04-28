@@ -1,11 +1,13 @@
 binds {
   // ─── Applications ───
-  MOD+RETURN                          hotkey-overlay-title="Open Terminal: Ghostty" { spawn "ghostty"; }
-  MOD+CTRL+ALT+RETURN                 hotkey-overlay-title="Open Terminal: Alacritty" { spawn "alacritty"; }
-  MOD+CTRL+RETURN                     hotkey-overlay-title="Open App Launcher: noctalia launcher" { spawn-sh "qs -c noctalia-shell ipc call launcher toggle"; }
-  MOD+Q                               hotkey-overlay-title="Open Browser: firefox" { spawn "zen-beta"; }
-  MOD+E                               hotkey-overlay-title="Open Explorer: yazi" { spawn-sh "$TERMINAL -e yazi"; }
+  MOD+RETURN          hotkey-overlay-title="Open Terminal: Ghostty" { spawn "ghostty"; }
+  MOD+CTRL+ALT+RETURN hotkey-overlay-title="Open Terminal: Alacritty" { spawn "alacritty"; }
+  MOD+CTRL+RETURN     hotkey-overlay-title="Open App Launcher: noctalia launcher" { spawn-sh "noctalia-shell ipc call launcher toggle"; }
+  MOD+Q               hotkey-overlay-title="Open Browser: Zen" { spawn "nirirun" "-s" "zen-beta"; }
+  MOD+E               hotkey-overlay-title="Open Explorer: Yazi" { spawn-sh "nirirun -s -t yazi $TERMINAL --title='yazi' -e yazi"; }
+  MOD+W               hotkey-overlay-title="Open Editor: Neovim" { spawn-sh "nirirun -s -t vim $TERMINAL -e vim";}
+  MOD+D               { spawn "nirirun" "discord"; }
 
   // Please choose your own file manager.
-  MOD+SHIFT+E                               hotkey-overlay-title="File Manager: Nautilus" { spawn "nautilus"; }
+  MOD+SHIFT+E         hotkey-overlay-title="File Manager: Nautilus" { spawn "nautilus"; }
 }

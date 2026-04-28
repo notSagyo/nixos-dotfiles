@@ -1,9 +1,9 @@
 prefer-no-csd
-screenshot-path null
+screenshot-path "~/Pictures/Screenshots/%Y-%m-%d_%H-%M-%S.png"
 
 environment {
   ELECTRON_OZONE_PLATFORM_HINT "auto"
-  NIXOS_OZONE_WL "1" 
+  NIXOS_OZONE_WL "1"
   QT_QPA_PLATFORM "wayland"
   QT_QPA_PLATFORMTHEME "gtk3"
   QT_WAYLAND_DISABLE_WINDOWDECORATION "1"
@@ -12,14 +12,25 @@ environment {
   XDG_SESSION_TYPE "wayland"
 }
 
-debug {
-  // Allows notification actions and window activation from Noctalia.
-  honor-xdg-activation-with-invalid-serial
-}
-
 hotkey-overlay {
   skip-at-startup
 }
+
+gestures {
+  hot-corners {
+    off
+  }
+}
+
+// Provide xwayland-satellite location for NixOS systems
+xwayland-satellite {
+  path "/run/current-system/sw/bin/xwayland-satellite"
+}
+
+workspace "1" { }
+workspace "2" { }
+workspace "3" { }
+workspace "4" { }
 
 // workspace "冬" { }
 // workspace "春" { }
@@ -29,7 +40,3 @@ hotkey-overlay {
 // workspace "水" { }
 // workspace "土" { }
 // workspace "風" { }
-workspace "1" { }
-workspace "2" { }
-workspace "3" { }
-workspace "4" { }

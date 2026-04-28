@@ -1,4 +1,4 @@
-{...}: {
+{config, ...}: {
   imports = [
     ./hardware-configuration.nix
     ../common/default.nix
@@ -10,6 +10,10 @@
 
   networking.hostName = "melinoe";
   networking.networkmanager.enable = true;
+
+  environment.sessionVariables = {
+    FLAKE = "/home/${config.user}/.dotfiles";
+  };
 
   # TODO: Remove if DL speed improves from nix official cache.
   nix.settings.substituters = ["https://aseipp-nix-cache.global.ssl.fastly.net"];

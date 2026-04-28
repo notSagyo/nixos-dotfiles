@@ -5,6 +5,7 @@
 }: {
   imports = [
     ./options.nix
+    ../../features/discord
     ../../features/fish
     ../../features/ghostty
     ../../features/mpv
@@ -74,6 +75,7 @@
 
   # SERVICES
   services = {
+    cloudflare-warp.enable = true;
     pipewire = {
       enable = true;
       alsa.enable = true;

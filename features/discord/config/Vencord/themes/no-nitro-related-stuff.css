@@ -1,0 +1,10 @@
+/* SHOP AND NITRO IN CHANNELS ======= */
+[href='/shop'],
+[href='/store'] {
+  display: none !important;
+}
+
+/* MESSAGE BAR GIFT ================= */
+[class^='channelTextArea'] [class^='buttons'] > :first-child {
+  display: none !important;
+}

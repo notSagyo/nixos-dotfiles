@@ -2,21 +2,21 @@
 // https://github.com/YaLTeR/niri/wiki/Configuration:-Input
 
 input {
-    keyboard {
-        xkb {
-            layout    "us,latam"                          // Use the American keyboard layout
-	    options   "caps:swapescape,grp:shifts_toggle" // Change caps lock for escape
-        }
-        numlock                   // Enable numlock on startup
+  keyboard {
+    xkb {
+      layout    "us,latam"                          // Use the American keyboard layout
+      options   "caps:swapescape,grp:shifts_toggle" // Change caps lock for escape
     }
+    numlock                   // Enable numlock on startup
+  }
 
-    touchpad {
-        tap                       // Enable tap-to-click
-	accel-speed   0.125
-	scroll-factor 0.5
-        // natural-scroll         // Enable natural (macOS-style) scrolling
-    }
+  touchpad {
+    tap                       // Enable tap-to-click
+    accel-speed   0.125
+    scroll-factor 0.5
+    // natural-scroll         // Enable natural (macOS-style) scrolling
+  }
 
-    focus-follows-mouse           // Automatically focus windows under the mouse pointer
-    workspace-auto-back-and-forth // Enable workspace back & forth switching
+  focus-follows-mouse           // Automatically focus windows under the mouse pointer
+  workspace-auto-back-and-forth // Enable workspace back & forth switching
 }

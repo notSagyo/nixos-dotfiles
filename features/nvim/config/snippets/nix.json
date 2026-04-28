@@ -6,5 +6,12 @@
       "  home-manager.users.${config.user} = { config, ... }: {\n  };",
       "}"
     ]
+  },
+  "xdgconfig": {
+    "prefix": "xdgconfig",
+    "body": [
+      "xdg.configFile.\"\".source =",
+      "config.lib.file.mkOutOfStoreSymlink \"/home/${config.user}/.dotfiles/features/\";"
+    ]
   }
 }

@@ -1,0 +1,22 @@
+/* @import url("https://catppuccin.github.io/discord/dist/catppuccin-mocha.theme.css"); */
+
+#vc-spotify-player {
+  &:not(:hover) {
+    .vc-spotify-button-row,
+    #vc-spotify-progress-bar {
+      overflow: hidden;
+      height: 0;
+      margin: 0 !important;
+    }
+  }
+}
+
+button[aria-label="Input Options"],
+button[aria-label="Output Options"] {
+  display: none !important;
+}
+
+button[aria-label="Mute"],
+button[aria-label="Deafen"] {
+  border-radius: 8px !important;
+}

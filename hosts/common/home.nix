@@ -37,6 +37,7 @@
     killall
     tealdeer
     tree
+    wl-clipboard-rs
   ];
 
   programs = {
@@ -51,6 +52,13 @@
     obs-studio.enable = true;
     ripgrep.enable = true;
 
+    nh = {
+      enable = true;
+      clean.enable = true;
+      clean.extraArgs = "--keep-since 4d --keep 4";
+      flake = "/home/${config.user}/.dotfiles";
+    };
+
     zen-browser = {
       enable = true;
       setAsDefaultBrowser = true;
@@ -61,15 +69,6 @@
       settings = {
         vim_keys = true;
       };
-    };
-
-    discord = {
-      enable = true;
-      package = (
-        pkgs.discord.override {
-          withVencord = true;
-        }
-      );
     };
   };
 }

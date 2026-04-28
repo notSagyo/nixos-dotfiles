@@ -113,7 +113,7 @@
                 },
                 {
                     "characterCount": 1,
-                    "colorizeIcons": true,
+                    "colorizeIcons": false,
                     "emptyColor": "none",
                     "enableScrollWheel": true,
                     "focusedColor": "primary",
@@ -123,7 +123,7 @@
                     "hideUnoccupied": false,
                     "iconScale": 0.8,
                     "id": "Workspace",
-                    "labelMode": "index",
+                    "labelMode": "none",
                     "occupiedColor": "secondary",
                     "pillSize": 0.6,
                     "showApplications": false,
@@ -407,15 +407,15 @@
         "allowPanelsOnScreenWithoutBar": true,
         "allowPasswordWithFprintd": false,
         "animationDisabled": false,
-        "animationSpeed": 1.2,
+        "animationSpeed": 1.4000000000000001,
         "autoStartAuth": false,
         "avatarImage": "/home/sagyo/.face",
         "boxRadiusRatio": 1,
         "clockFormat": "hh/mm",
         "clockStyle": "custom",
         "compactLockScreen": false,
-        "dimmerOpacity": 0.15,
-        "enableBlurBehind": true,
+        "dimmerOpacity": 0.2,
+        "enableBlurBehind": false,
         "enableLockScreenCountdown": true,
         "enableLockScreenMediaControls": false,
         "enableShadows": true,
@@ -500,7 +500,7 @@
         "firstDayOfWeek": -1,
         "hideWeatherCityName": true,
         "hideWeatherTimezone": false,
-        "name": "Puerto Madryn",
+        "name": "",
         "showCalendarEvents": true,
         "showCalendarWeather": true,
         "showWeekNumberInCalendar": true,
@@ -703,10 +703,6 @@
             },
             {
                 "enabled": true,
-                "id": "discord"
-            },
-            {
-                "enabled": true,
                 "id": "gtk"
             },
             {
@@ -716,17 +712,29 @@
             {
                 "enabled": true,
                 "id": "zenBrowser"
+            },
+            {
+                "enabled": true,
+                "id": "discord"
+            },
+            {
+                "enabled": true,
+                "id": "starship"
+            },
+            {
+                "enabled": true,
+                "id": "foot"
             }
         ],
         "enableUserTheming": true
     },
     "ui": {
-        "boxBorderEnabled": false,
+        "boxBorderEnabled": true,
         "fontDefault": "Adwaita Sans",
         "fontDefaultScale": 1,
         "fontFixed": "monospace",
         "fontFixedScale": 1,
-        "panelBackgroundOpacity": 0.96,
+        "panelBackgroundOpacity": 0.97,
         "panelsAttachedToBar": false,
         "scrollbarAlwaysVisible": false,
         "settingsPanelMode": "centered",

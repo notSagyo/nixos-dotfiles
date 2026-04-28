@@ -1,2 +1,3 @@
 include "./discord.kdl"
+include "./noctalia.kdl"
 include "./zen.kdl"

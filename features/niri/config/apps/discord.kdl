@@ -6,6 +6,3 @@ window-rule {
 
 spawn-sh-at-startup "vesktop || discord || discord-ptb || discord-canary"
 
-binds {
-  MOD+D { spawn "sh" "-c" "vesktop || discord || discord-ptb || discord-canary"; }
-}

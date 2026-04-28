@@ -1,29 +1,40 @@
 window-rule {
-    geometry-corner-radius 8
-    clip-to-geometry true
+  geometry-corner-radius 8
+  clip-to-geometry true
+  draw-border-with-background false
+
+  background-effect {
+    blur true
+  }
+
+  popups {
+    opacity 1.0 
+    background-effect {
+      blur true
+    }
+  }
 }
 
+
 layout {
-    gaps 12 // Gap between windows
-    center-focused-column "never" // Don’t auto-center focused column
+  gaps 12 // Gap between windows
+  center-focused-column "never" // Don’t auto-center focused column
 
-    background-color "transparent" // <- needed for noctalia-shell to set wallpaper
+  preset-column-widths {
+    proportion 0.33333
+    proportion 0.5
+    proportion 0.66667
+  }
 
-    preset-column-widths {
-        proportion 0.33333
-        proportion 0.5
-        proportion 0.66667
-    }
+  struts {}
 
-    struts {}
+  focus-ring {
+   width 2
+  }
 
-    focus-ring {
-       width 2
-    }
-
-    border {
-      width 4
-    }
+  border {
+  width 4
+  }
 }
 
 cursor {
@@ -32,35 +43,3 @@ cursor {
   xcursor-size 16
 }
 
-animations {
-  workspace-switch {
-      spring damping-ratio=1.0 stiffness=1000 epsilon=0.0001
-  }
-  window-open {
-      duration-ms 200
-      curve "ease-out-quad"
-  }
-  window-close {
-      duration-ms 200
-      curve "ease-out-cubic"
-  }
-  horizontal-view-movement {
-      spring damping-ratio=1.0 stiffness=900 epsilon=0.0001
-  }
-  window-movement {
-      spring damping-ratio=1.0 stiffness=800 epsilon=0.0001
-  }
-  window-resize {
-      spring damping-ratio=1.0 stiffness=1000 epsilon=0.0001
-  }
-  config-notification-open-close {
-      spring damping-ratio=0.6 stiffness=1200 epsilon=0.001
-  }
-  screenshot-ui-open {
-      duration-ms 300
-      curve "ease-out-quad"
-  }
-  overview-open-close {
-      spring damping-ratio=1.0 stiffness=900 epsilon=0.0001
-  }
-}
