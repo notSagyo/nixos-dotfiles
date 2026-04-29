@@ -1,3 +1,0 @@
-#!/bin/bash
-
-sg-launch-or-focus-tui nvim "uwsm-app -- tmux new-session -A -s nvim 'nvim'"

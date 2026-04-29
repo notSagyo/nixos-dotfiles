@@ -22,9 +22,14 @@ gestures {
   }
 }
 
-// Provide xwayland-satellite location for NixOS systems
+// Provide xwayland-satellite location for NixOS systems.
 xwayland-satellite {
   path "/run/current-system/sw/bin/xwayland-satellite"
+}
+
+// Improve compatibility with apps like Noctalia or Vicinae.
+debug {
+  honor-xdg-activation-with-invalid-serial
 }
 
 workspace "1" { }

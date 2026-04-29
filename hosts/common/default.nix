@@ -7,7 +7,7 @@
     ./options.nix
     ../../features/discord
     ../../features/fish
-    ../../features/ghostty
+    ../../features/foot
     ../../features/mpv
     ../../features/nvim
     ../../features/scripts
@@ -49,7 +49,7 @@
   nixpkgs.config.allowUnfreePredicate = _: true;
 
   environment.sessionVariables = {
-    TERMINAL = "ghostty";
+    TERMINAL = "foot";
   };
 
   # FONTS
@@ -94,8 +94,6 @@
   # PKGS
   environment.systemPackages = with pkgs; [
     wget
-    xdg-desktop-portal-gnome
-    xdg-desktop-portal-gtk
   ];
 
   # PROGRAMS

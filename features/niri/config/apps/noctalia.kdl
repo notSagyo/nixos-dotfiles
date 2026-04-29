@@ -7,9 +7,4 @@ layer-rule {
   place-within-backdrop true
 }
 
-debug {
-  // Allows notification actions and window activation from Noctalia.
-  honor-xdg-activation-with-invalid-serial
-}
-
 spawn-sh-at-startup "noctalia-shell"

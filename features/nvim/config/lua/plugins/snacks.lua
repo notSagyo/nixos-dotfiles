@@ -11,32 +11,32 @@ return {
     dashboard = {
       preset = {
         keys = {
-          { icon = " ", key = "f", desc = "Find File", action = ":lua Snacks.dashboard.pick('files')" },
+          -- { icon = " ", key = "f", desc = "Find File", action = ":lua Snacks.dashboard.pick('files')" },
           { icon = " ", key = "n", desc = "New File", action = ":ene | startinsert" },
           {
             icon = "󱓧 ",
             key = "t",
-            desc = "Take notes",
+            desc = "Take Notes",
             action = ":cd ~/Documents/Notes/ | e General.md | lua vim.cmd.Outline() Snacks.explorer()",
           },
           {
             action = ":lua Snacks.picker.projects()",
             desc = "Projects",
-            icon = " ",
+            icon = " ",
             key = "p",
           },
-          { icon = " ", key = "g", desc = "Find Text", action = ":lua Snacks.dashboard.pick('live_grep')" },
+          -- { icon = " ", key = "g", desc = "Find Text", action = ":lua Snacks.dashboard.pick('live_grep')" },
           { icon = " ", key = "r", desc = "Recent Files", action = ":lua Snacks.dashboard.pick('oldfiles')" },
-          { icon = " ", key = "s", desc = "Restore Session", section = "session" },
+          { icon = " ", key = "s", desc = "Restore Session", section = "session" },
           { icon = "󰒲 ", key = "x", desc = "Lazy Extras", action = ":LazyExtras" },
           -- { icon = " ", key = "x", desc = "Lazy Extras", action = ":LazyExtras" },
           -- { icon = "󰒲 ", key = "l", desc = "Lazy", action = ":Lazy" },
-          {
-            icon = " ",
-            key = "c",
-            desc = "Config",
-            action = ":lua Snacks.dashboard.pick('files', {cwd = vim.fn.stdpath('config')})",
-          },
+          -- {
+          --   icon = " ",
+          --   key = "c",
+          --   desc = "Config",
+          --   action = ":lua Snacks.dashboard.pick('files', {cwd = vim.fn.stdpath('config')})",
+          -- },
           { icon = " ", key = "q", desc = "Quit", action = ":qa" },
         },
         header = [[

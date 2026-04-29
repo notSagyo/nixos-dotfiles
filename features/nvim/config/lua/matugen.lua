@@ -1,5 +1,34 @@
 local M = {}
 
+local function apply_transparency()
+  local groups = {
+    -- Core
+    "Normal",
+    "NormalNC",
+    "NormalFloat",
+    "FloatBorder",
+    "FloatTitle",
+
+    -- UI
+    "LineNr",
+    "SignColumn",
+    "EndOfBuffer",
+    "CursorLineNr",
+    "VertSplit",
+    "WinSeparator",
+
+    -- Popups / Menus
+    "Pmenu",
+    "PmenuSel",
+    "PmenuSbar",
+    "PmenuThumb",
+  }
+
+  for _, group in ipairs(groups) do
+    vim.api.nvim_set_hl(0, group, { bg = "none" })
+  end
+end
+
 function M.setup()
   require("base16-colorscheme").setup({
     -- Background tones
@@ -22,6 +51,7 @@ function M.setup()
     base0E = "#96dce9", -- Keywords, Storage
     base0F = "#a00833", -- Deprecated, Embedded Tags
   })
+  apply_transparency()
 end
 
 -- Register a signal handler for SIGUSR1 (matugen updates)
@@ -31,6 +61,7 @@ signal:start(
   vim.schedule_wrap(function()
     package.loaded["matugen"] = nil
     require("matugen").setup()
+    apply_transparency()
   end)
 )
 

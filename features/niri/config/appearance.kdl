@@ -6,15 +6,7 @@ window-rule {
   background-effect {
     blur true
   }
-
-  popups {
-    opacity 1.0 
-    background-effect {
-      blur true
-    }
-  }
 }
-
 
 layout {
   gaps 12 // Gap between windows
@@ -26,15 +18,16 @@ layout {
     proportion 0.66667
   }
 
-  struts {}
 
   focus-ring {
-   width 2
+    width 2
   }
 
   border {
-  width 4
+    width 4
   }
+
+  struts {}
 }
 
 cursor {
