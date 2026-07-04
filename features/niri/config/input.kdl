@@ -7,16 +7,22 @@ input {
       layout    "us,latam"                          // Use the American keyboard layout
       options   "caps:swapescape,grp:shifts_toggle" // Change caps lock for escape
     }
-    numlock                   // Enable numlock on startup
+    numlock                                         // Enable numlock on startup
   }
 
   touchpad {
-    tap                       // Enable tap-to-click
+    tap                                             // Enable tap-to-click
     accel-speed   0.125
     scroll-factor 0.5
-    // natural-scroll         // Enable natural (macOS-style) scrolling
+    // natural-scroll                               // Enable natural (macOS-style) scrolling
   }
 
-  focus-follows-mouse           // Automatically focus windows under the mouse pointer
-  workspace-auto-back-and-forth // Enable workspace back & forth switching
+
+  warp-mouse-to-focus mode="center-xy-always"
+  focus-follows-mouse                               // Automatically focus windows under the mouse pointer
+  workspace-auto-back-and-forth                     // Enable workspace back & forth switching
+}
+
+cursor {
+  hide-after-inactive-ms 3000
 }

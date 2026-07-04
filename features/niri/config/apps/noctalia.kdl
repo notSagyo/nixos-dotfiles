@@ -1,5 +1,5 @@
 layout {
-  background-color "transparent" // <- needed for noctalia-shell to set wallpaper
+  background-color "transparent" // Needed to set wallpaper
 }
 
 layer-rule {

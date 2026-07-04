@@ -1,6 +1,6 @@
 # A TOML linter such as https://taplo.tamasfe.dev/ can use this schema to validate your config.
 # If you encounter any issues, please make an issue at https://github.com/yazi-rs/schemas.
-"$schema" = "https://yazi-rs.github.io/schemas/keymap.json"
+# "$schema" = "https://yazi-rs.github.io/schemas/keymap.json"
 
 [mgr]
 
@@ -249,23 +249,23 @@ append_keymap = [
   { on = [
     "g",
     "/",
-  ], run = "cd /", desc = "󰣇 Root" },
+  ], run = "cd /", desc = "󰍹 Root" },
   { on = [
     "g",
     "m",
-  ], run = "cd /mnt", desc = "󰣇 Mount" },
+  ], run = "cd /mnt", desc = "󰍹 Mount" },
   { on = [
     "g",
     "h",
-  ], run = "cd ~", desc = "󰣇 Home" },
+  ], run = "cd ~", desc = "󰍹 Home" },
   { on = [
     "g",
     "c",
-  ], run = "cd ~/.config", desc = "󰣇 .config" },
+  ], run = "cd ~/.config", desc = "󰍹 .config" },
   { on = [
     "g",
     "l",
-  ], run = "cd ~/.local", desc = "󰣇 .local" },
+  ], run = "cd ~/.local", desc = "󰍹 .local" },
   { on = [
     "g",
     "f",
@@ -296,16 +296,8 @@ append_keymap = [
   ], run = "cd ~/.local/share/Trash/files", desc = " Trash" },
   { on = [
     "g",
-    "H",
-  ], run = "cd ~/.config/hypr", desc = " Hyprland" },
-  { on = [
-    "g",
     ".",
-  ], run = "cd ~/.dotfiles/modules", desc = "\ue900 ͘Dotfiles" },
-  { on = [
-    "g",
-    "V",
-  ], run = "cd ~/.config/nvim", desc = " Nvim" },
+  ], run = "cd ~/.dotfiles/modules", desc = " Dotfiles" },
   { on = [
     "g",
     "<Space>",
@@ -538,7 +530,10 @@ keymap = [
   { on = "f", run = "filter", desc = "Apply a filter for the help items" },
 ]
 
-# If your yazi version is lower than v25.5.28, repleace "mgr" by "manager".
+[[mgr.prepend_keymap]]
+on  = "y"
+run = [ 'shell -- for path in %s; do echo "file://$path"; done | wl-copy -t text/uri-list', "yank" ]
+
 [[mgr.prepend_keymap]]
 on = ["b", "a"]
 run = "plugin bookmarks save"

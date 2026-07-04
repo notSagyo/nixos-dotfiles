@@ -7,11 +7,7 @@
         }
     ],
     "states": {
-        "clipboard": {
-            "enabled": false,
-            "sourceUrl": "https://github.com/noctalia-dev/noctalia-plugins"
-        },
-        "kaomoji-provider": {
+        "activate-linux": {
             "enabled": true,
             "sourceUrl": "https://github.com/noctalia-dev/noctalia-plugins"
         },

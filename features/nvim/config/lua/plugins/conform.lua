@@ -20,15 +20,16 @@ return {
       yaml = { "prettier" },
       markdown = { "markdownlint-cli2" },
       nix = { "alejandra" },
+      toml = { "taplo" },
     },
 
     formatters = {
       ["markdownlint-cli2"] = {
-        args = {
-          "--config",
-          vim.fn.stdpath("config") .. "/lua/plugins/resources/.markdownlint-cli2.yaml",
-          "--fix",
-          "$FILENAME",
+        args = { "--fix", "$FILENAME" },
+        env = {
+          MARKDOWNLINT_CLI2_CONFIG = vim.json.encode({
+            config = { MD022 = false, MD032 = false },
+          }),
         },
       },
 

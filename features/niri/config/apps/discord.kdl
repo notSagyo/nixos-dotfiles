@@ -2,7 +2,14 @@ window-rule {
   match app-id="vesktop|discord|discord-ptb|discord-canary"
   open-on-workspace "4"
   open-maximized true
+
+  opacity 0.93
+
+  background-effect {
+    blur true
+  }
 }
 
-spawn-sh-at-startup "vesktop || discord || discord-ptb || discord-canary"
+// Wait some time to give tray apps time to initialize.
+spawn-sh-at-startup "sleep 3 && vesktop || discord || discord-ptb || discord-canary"
 

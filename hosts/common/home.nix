@@ -1,13 +1,10 @@
 {
-  inputs,
   config,
   pkgs,
   ...
 }: {
   imports = [
     ./options.nix
-    ./mime.nix
-    inputs.zen-browser.homeModules.beta
   ];
 
   # HOME SETTINGS
@@ -16,9 +13,7 @@
   home.stateVersion = "25.11";
   home.file = {};
   home.sessionVariables = {};
-  home.sessionPath = [
-    "$HOME/.local/bin"
-  ];
+  home.sessionPath = ["$HOME/.local/bin"];
 
   # FONTS
   fonts.fontconfig = {
@@ -26,6 +21,25 @@
       monospace = ["JetBrainsMono Nerd Font"];
       sansSerif = ["DejaVu Sans"];
       serif = ["DejaVu Serif"];
+    };
+  };
+
+  # CURSOR
+  home.pointerCursor = {
+    package = pkgs.adwaita-icon-theme;
+    name = "Adwaita";
+    size = 16;
+    gtk.enable = true;
+  };
+
+  #XDG
+  xdg.mimeApps = {
+    enable = true;
+    defaultApplications = {
+      "image/gif" = ["imv.desktop"];
+      "image/jpeg" = ["imv.desktop"];
+      "image/png" = ["imv.desktop"];
+      "image/webp" = ["imv.desktop"];
     };
   };
 
@@ -42,13 +56,13 @@
 
   programs = {
     alacritty.enable = true;
+    bun.enable = true;
     cargo.enable = true;
     fastfetch.enable = true;
     fd.enable = true;
     home-manager.enable = true;
     imv.enable = true;
     jq.enable = true;
-    npm.enable = true;
     obs-studio.enable = true;
     ripgrep.enable = true;
 
@@ -59,15 +73,11 @@
       flake = "/home/${config.user}/.dotfiles";
     };
 
-    zen-browser = {
-      enable = true;
-      setAsDefaultBrowser = true;
-    };
-
     btop = {
       enable = true;
       settings = {
         vim_keys = true;
+        theme_background = false;
       };
     };
   };

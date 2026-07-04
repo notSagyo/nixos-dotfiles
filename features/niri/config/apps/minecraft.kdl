@@ -1,0 +1,5 @@
+window-rule {
+  match app-id="Minecraft*"
+  open-on-workspace "3"
+  open-maximized true
+}

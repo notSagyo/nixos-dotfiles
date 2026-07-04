@@ -1,7 +1,7 @@
 binds {
   // ─── Window Movement and Focus ───
   MOD+ESCAPE                     { close-window; }
-  MOD+SHIFT+ESCAPE               { spawn-sh "kill $(niri msg -j focused-window | jq .pid)"; }
+  MOD+SHIFT+ESCAPE               hotkey-overlay-title="Kill Focused Window Process" { spawn-sh "kill -9 $(niri msg -j focused-window | jq .pid)"; }
 
   MOD+LEFT                       { focus-column-left; }
   MOD+H                          { focus-column-left; }

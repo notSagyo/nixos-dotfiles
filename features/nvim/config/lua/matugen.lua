@@ -1,7 +1,31 @@
 local M = {}
 
-local function apply_transparency()
-  local groups = {
+function M.setup()
+  ---------- DEFAULT ----------
+  require("base16-colorscheme").setup({
+    -- Background tones
+    base00 = "#282828", -- Default Background
+    base01 = "#3c3836", -- Lighter Background (status bars)
+    base02 = "#474240", -- Selection Background
+    base03 = "#786f6b", -- Comments, Invisibles
+    -- Foreground tones
+    base04 = "#ebdbb2", -- Dark Foreground (status bars)
+    base05 = "#fbf1c7", -- Default Foreground
+    base06 = "#fbf1c7", -- Light Foreground
+    base07 = "#fbf1c7", -- Lightest Foreground
+    -- Accent colors
+    base08 = "#fb4934", -- Variables, XML Tags, Errors
+    base09 = "#83a598", -- Integers, Constants
+    base0A = "#fabd2f", -- Classes, Search Background
+    base0B = "#b8bb26", -- Strings, Diff Inserted
+    base0C = "#96e9c9", -- Regex, Escape Chars
+    base0D = "#e8e995", -- Functions, Methods
+    base0E = "#fcd782", -- Keywords, Storage
+    base0F = "#7d0d00", -- Deprecated, Embedded Tags
+  })
+
+  --------- CUSTOM - TRANSPARENCY ----------
+  local transparency_groups = {
     -- Core
     "Normal",
     "NormalNC",
@@ -19,39 +43,44 @@ local function apply_transparency()
 
     -- Popups / Menus
     "Pmenu",
-    "PmenuSel",
-    "PmenuSbar",
-    "PmenuThumb",
+
+    -- Mini.diff
+    "MiniDiffSignAdd",
+    "MiniDiffSignChange",
+    "MiniDiffSignDelete",
   }
 
-  for _, group in ipairs(groups) do
+  for _, group in ipairs(transparency_groups) do
     vim.api.nvim_set_hl(0, group, { bg = "none" })
   end
-end
 
-function M.setup()
-  require("base16-colorscheme").setup({
-    -- Background tones
-    base00 = "#191724", -- Default Background
-    base01 = "#26233a", -- Lighter Background (status bars)
-    base02 = "#2e2b47", -- Selection Background
-    base03 = "#656182", -- Comments, Invisibles
-    -- Foreground tones
-    base04 = "#908caa", -- Dark Foreground (status bars)
-    base05 = "#e0def4", -- Default Foreground
-    base06 = "#e0def4", -- Light Foreground
-    base07 = "#e0def4", -- Lightest Foreground
-    -- Accent colors
-    base08 = "#eb6f92", -- Variables, XML Tags, Errors
-    base09 = "#31748f", -- Integers, Constants
-    base0A = "#9ccfd8", -- Classes, Search Background
-    base0B = "#ebbcba", -- Strings, Diff Inserted
-    base0C = "#96d1e9", -- Regex, Escape Chars
-    base0D = "#e99996", -- Functions, Methods
-    base0E = "#96dce9", -- Keywords, Storage
-    base0F = "#a00833", -- Deprecated, Embedded Tags
-  })
-  apply_transparency()
+  --------- CUSTOM - COLORS ----------
+  -- Fix low visibility commas, colons, and HTML elements
+  local colors = require("base16-colorscheme").colors
+
+  if colors then
+    local clear_ui_groups = {
+      ["Delimiter"] = { fg = colors.base03 },
+      ["Operator"] = { fg = colors.base03 },
+      ["SpecialChar"] = { fg = colors.base03 },
+
+      -- Tree-sitter
+      ["@punctuation.delimiter"] = { fg = colors.base03 }, -- Commas, semicolons
+      ["@punctuation.special"] = { fg = colors.base03 }, -- Special punct.
+    }
+
+    -- Apply standard string-keyed groups
+    for _, group in ipairs({ "Delimiter", "Operator", "SpecialChar" }) do
+      vim.api.nvim_set_hl(0, group, { fg = colors.base03 })
+    end
+
+    -- Apply specific advanced Tree-sitter / JSON map keys
+    for group, setting in pairs(clear_ui_groups) do
+      if type(group) == "string" then
+        vim.api.nvim_set_hl(0, group, setting)
+      end
+    end
+  end
 end
 
 -- Register a signal handler for SIGUSR1 (matugen updates)
@@ -61,7 +90,6 @@ signal:start(
   vim.schedule_wrap(function()
     package.loaded["matugen"] = nil
     require("matugen").setup()
-    apply_transparency()
   end)
 )
 

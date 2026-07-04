@@ -5,7 +5,6 @@
 }: {
   imports = [
     ./options.nix
-    ../../features/discord
     ../../features/fish
     ../../features/foot
     ../../features/mpv
@@ -13,6 +12,7 @@
     ../../features/scripts
     ../../features/starship
     ../../features/yazi
+    ../../features/zen
   ];
 
   # DATE & TIME
@@ -41,16 +41,34 @@
   };
 
   # NIX & NIXPKGS CONFIG
-  nix.settings.experimental-features = [
-    "nix-command"
-    "flakes"
-  ];
+  nix.settings = {
+    experimental-features = [
+      "nix-command"
+      "flakes"
+    ];
+    use-xdg-base-directories = true;
+  };
+
   nixpkgs.config.allowUnfree = true;
   nixpkgs.config.allowUnfreePredicate = _: true;
 
   environment.sessionVariables = {
     TERMINAL = "foot";
+
+    # Clean home folder
+    CARGO_HOME = "$HOME/.local/share/cargo";
+    HISTFILE = "$HOME/.local/state/bash/history";
+    PYTHONHISTFILE = "$HOME/.local/state/python/history";
+    W3M_DIR = "$HOME/.local/share/w3m";
+    WGETRC = "$HOME/.config/wgetrc";
   };
+
+  systemd.user.tmpfiles.rules = [
+    "d %h/.local/share/cargo 0755 - - -"
+    "d %h/.local/share/w3m 0755 - - -"
+    "d %h/.local/state/bash 0755 - - -"
+    "d %h/.local/state/python 0755 - - -"
+  ];
 
   # FONTS
   fonts = {
@@ -75,7 +93,6 @@
 
   # SERVICES
   services = {
-    cloudflare-warp.enable = true;
     pipewire = {
       enable = true;
       alsa.enable = true;
@@ -99,7 +116,6 @@
   # PROGRAMS
   programs = {
     git.enable = true;
-    steam.enable = true;
     tmux.enable = true;
 
     # Not needed

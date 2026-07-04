@@ -1,28 +1,27 @@
 {
     "autoUpdate": true,
     "autoUpdateNotification": true,
-    "useQuickCss": true,
+    "useQuickCss": false,
     "themeLinks": [
         "@light https://raw.githubusercontent.com/catppuccin/discord/main/themes/latte.theme.css",
         "#https://raw.githubusercontent.com/catppuccin/discord/main/themes/frappe.theme.css",
         "#https://raw.githubusercontent.com/catppuccin/discord/main/themes/macchiato.theme.css",
         "#https://raw.githubusercontent.com/catppuccin/discord/main/themes/mocha.theme.css",
-        "#https://raw.githubusercontent.com/shvedes/discord-gruvbox/refs/heads/main/gruvbox-dark.theme.css",
         "#https://raw.githubusercontent.com/rose-pine/discord/refs/heads/main/dist/rose-pine-dawn.css",
         "#https://raw.githubusercontent.com/rose-pine/discord/refs/heads/main/dist/rose-pine-moon.css",
-        "#https://raw.githubusercontent.com/rose-pine/discord/refs/heads/main/dist/rose-pine.css"
+        "#https://raw.githubusercontent.com/rose-pine/discord/refs/heads/main/dist/rose-pine.css",
+        "https://raw.githubusercontent.com/shvedes/discord-gruvbox/refs/heads/main/gruvbox-dark.theme.css"
     ],
     "eagerPatches": false,
     "enabledThemes": [
-        "no-nitro-related-stuff.css",
-        "quick.css",
-        "noctalia.theme.css"
+        "noctalia.theme.css",
+        "no-nitro-related-stuff.css"
     ],
     "enableReactDevtools": false,
     "frameless": true,
     "transparent": true,
     "winCtrlQ": false,
-    "disableMinSize": false,
+    "disableMinSize": true,
     "winNativeTitleBar": false,
     "plugins": {
         "BadgeAPI": {
@@ -64,7 +63,8 @@
         },
         "Settings": {
             "enabled": true,
-            "settingsLocation": "aboveActivity"
+            "settingsLocation": "aboveActivity",
+            "includeVencordInfoWhenCopying": true
         },
         "SupportHelper": {
             "enabled": true
@@ -140,7 +140,7 @@
             "enabled": false
         },
         "Decor": {
-            "enabled": true
+            "enabled": false
         },
         "DisableCallIdle": {
             "enabled": true
@@ -205,21 +205,15 @@
             "enabled": false
         },
         "IgnoreActivities": {
-            "enabled": false,
+            "enabled": true,
             "listMode": 0,
             "idsList": "",
-            "ignorePlaying": false,
+            "ignorePlaying": true,
             "ignoreStreaming": false,
             "ignoreListening": false,
             "ignoreWatching": false,
             "ignoreCompeting": false,
-            "ignoredActivities": [
-                {
-                    "id": "356869127241072640",
-                    "name": "League of Legends",
-                    "type": 0
-                }
-            ]
+            "ignoredActivities": []
         },
         "ImageZoom": {
             "enabled": false
@@ -291,7 +285,7 @@
             "enabled": false
         },
         "NoF1": {
-            "enabled": true
+            "enabled": false
         },
         "NoMosaic": {
             "enabled": false
@@ -510,7 +504,7 @@
             "voiceBackground": true
         },
         "ValidUser": {
-            "enabled": true
+            "enabled": false
         },
         "VoiceChatDoubleClick": {
             "enabled": false
@@ -527,8 +521,9 @@
             "imgSize": "4096"
         },
         "ViewRaw": {
-            "enabled": true,
-            "clickMethod": "Left"
+            "enabled": false,
+            "clickMethod": "Left",
+            "messageContextMenu": false
         },
         "VoiceMessages": {
             "enabled": false
@@ -611,7 +606,7 @@
             "enabled": false
         },
         "ValidReply": {
-            "enabled": true
+            "enabled": false
         },
         "PartyMode": {
             "enabled": false
@@ -668,7 +663,7 @@
             "enabled": false
         },
         "AlwaysExpandRoles": {
-            "enabled": true
+            "enabled": false
         },
         "CopyFileContents": {
             "enabled": false
@@ -706,7 +701,7 @@
             "enabled": false
         },
         "ExpressionCloner": {
-            "enabled": true
+            "enabled": false
         },
         "CopyStickerLinks": {
             "enabled": false
@@ -740,6 +735,12 @@
         },
         "CharacterCounter": {
             "enabled": false
+        },
+        "NoMiddleClickPaste": {
+            "enabled": false
+        },
+        "ConcatenatedComponentExtractor": {
+            "enabled": true
         }
     },
     "uiElements": {
@@ -756,7 +757,8 @@
         "authenticated": true,
         "url": "https://api.vencord.dev/",
         "settingsSync": true,
-        "settingsSyncVersion": 1777396065773
+        "settingsSyncVersion": 1783014653098
     },
-    "notifyAboutUpdates": true
+    "notifyAboutUpdates": true,
+    "windowsMaterial": "none"
 }

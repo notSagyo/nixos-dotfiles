@@ -1,6 +1,14 @@
 #!/usr/bin/env bash
+set -euo pipefail
 
-XDG_CONFIG_HOME=$(mktemp -d) \
-XDG_CACHE_HOME=$(mktemp -d) \
-XDG_DATA_HOME=$(mktemp -d) \
-nix run "nixpkgs#$@"
+pkg="$1"
+shift
+
+export XDG_CONFIG_HOME="$(mktemp -d)"
+export XDG_CACHE_HOME="$(mktemp -d)"
+export XDG_DATA_HOME="$(mktemp -d)"
+
+trap 'rm -rf "$XDG_CONFIG_HOME" "$XDG_CACHE_HOME" "$XDG_DATA_HOME"' EXIT
+
+nix run "nixpkgs#$pkg" -- "$@"
+

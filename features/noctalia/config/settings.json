@@ -45,8 +45,8 @@
         "backgroundOpacity": 0,
         "barType": "simple",
         "capsuleColorKey": "none",
-        "capsuleOpacity": 1,
-        "contentPadding": 12,
+        "capsuleOpacity": 0.51,
+        "contentPadding": 6,
         "density": "default",
         "displayMode": "always_visible",
         "enableExclusionZoneInset": true,
@@ -54,8 +54,8 @@
         "frameRadius": 12,
         "frameThickness": 4,
         "hideOnOverview": false,
-        "marginHorizontal": 4,
-        "marginVertical": 4,
+        "marginHorizontal": 6,
+        "marginVertical": 6,
         "middleClickAction": "none",
         "middleClickCommand": "",
         "middleClickFollowMouse": false,
@@ -63,7 +63,7 @@
         ],
         "mouseWheelAction": "none",
         "mouseWheelWrap": true,
-        "outerCorners": true,
+        "outerCorners": false,
         "position": "top",
         "reverseScroll": false,
         "rightClickAction": "controlCenter",
@@ -75,12 +75,12 @@
         "showOnWorkspaceSwitch": true,
         "showOutline": false,
         "useSeparateOpacity": true,
-        "widgetSpacing": 12,
+        "widgetSpacing": 6,
         "widgets": {
             "center": [
                 {
                     "clockColor": "none",
-                    "customFont": "Unifont",
+                    "customFont": "Sans",
                     "formatHorizontal": "HH:mm, MMM dd",
                     "formatVertical": "HH mm - dd MM",
                     "id": "Clock",
@@ -148,22 +148,22 @@
                     ]
                 },
                 {
-                    "displayMode": "alwaysShow",
-                    "iconColor": "secondary",
-                    "id": "Network",
-                    "textColor": "secondary"
-                },
-                {
-                    "displayMode": "alwaysShow",
+                    "displayMode": "alwaysHide",
                     "iconColor": "primary",
-                    "id": "Volume",
-                    "middleClickCommand": "pwvucontrol || pavucontrol",
+                    "id": "Network",
                     "textColor": "primary"
                 },
                 {
+                    "displayMode": "alwaysHide",
+                    "iconColor": "secondary",
+                    "id": "Volume",
+                    "middleClickCommand": "pwvucontrol || pavucontrol",
+                    "textColor": "secondary"
+                },
+                {
                     "deviceNativePath": "__default__",
-                    "displayMode": "icon-always",
-                    "hideIfIdle": false,
+                    "displayMode": "graphic",
+                    "hideIfIdle": true,
                     "hideIfNotDetected": true,
                     "id": "Battery",
                     "showNoctaliaPerformance": true,
@@ -193,7 +193,7 @@
                 },
                 {
                     "hideWhenZero": true,
-                    "hideWhenZeroUnread": false,
+                    "hideWhenZeroUnread": true,
                     "iconColor": "none",
                     "id": "NotificationHistory",
                     "showUnreadBadge": true,
@@ -231,7 +231,7 @@
         "manualSunrise": "06:30",
         "manualSunset": "18:30",
         "monitorForColors": "",
-        "predefinedScheme": "Rose Pine",
+        "predefinedScheme": "Gruvbox",
         "schedulingMode": "off",
         "syncGsettings": true,
         "useWallpaperColors": false
@@ -278,6 +278,17 @@
                 },
                 {
                     "id": "DarkMode"
+                },
+                {
+                    "enableOnStateLogic": false,
+                    "generalTooltipText": "",
+                    "icon": "heart",
+                    "id": "CustomButton",
+                    "onClicked": "noctalia-shell ipc ",
+                    "onMiddleClicked": "",
+                    "onRightClicked": "",
+                    "showExecTooltip": true,
+                    "stateChecksJson": "[]"
                 }
             ],
             "right": [
@@ -407,7 +418,7 @@
         "allowPanelsOnScreenWithoutBar": true,
         "allowPasswordWithFprintd": false,
         "animationDisabled": false,
-        "animationSpeed": 1,
+        "animationSpeed": 1.25,
         "autoStartAuth": false,
         "avatarImage": "/home/sagyo/.face",
         "boxRadiusRatio": 1,
@@ -458,13 +469,13 @@
         ],
         "lockScreenTint": 0,
         "passwordChars": false,
-        "radiusRatio": 1,
+        "radiusRatio": 0.55,
         "reverseScroll": false,
         "scaleRatio": 1,
         "screenRadiusRatio": 0.5,
-        "shadowDirection": "bottom_right",
-        "shadowOffsetX": 2,
-        "shadowOffsetY": 3,
+        "shadowDirection": "top_left",
+        "shadowOffsetX": -2,
+        "shadowOffsetY": -2,
         "showChangelogOnStartup": true,
         "showHibernateOnLockScreen": false,
         "showScreenCorners": true,
@@ -522,12 +533,12 @@
         "bluetoothRssiPollingEnabled": false,
         "disableDiscoverability": false,
         "networkPanelView": "wifi",
-        "wifiDetailsViewMode": "grid"
+        "wifiDetailsViewMode": "list"
     },
     "nightLight": {
         "autoSchedule": false,
         "dayTemp": "6500",
-        "enabled": true,
+        "enabled": false,
         "forced": false,
         "manualSunrise": "07:00",
         "manualSunset": "21:00",
@@ -535,7 +546,7 @@
     },
     "noctaliaPerformance": {
         "disableDesktopWidgets": true,
-        "disableWallpaper": true
+        "disableWallpaper": false
     },
     "notifications": {
         "backgroundOpacity": 0.96,
@@ -687,10 +698,6 @@
             },
             {
                 "enabled": true,
-                "id": "cava"
-            },
-            {
-                "enabled": true,
                 "id": "yazi"
             },
             {
@@ -700,14 +707,6 @@
             {
                 "enabled": true,
                 "id": "alacritty"
-            },
-            {
-                "enabled": true,
-                "id": "gtk"
-            },
-            {
-                "enabled": true,
-                "id": "qt"
             },
             {
                 "enabled": true,
@@ -727,18 +726,30 @@
             },
             {
                 "enabled": true,
-                "id": "vicinae"
+                "id": "gtk"
+            },
+            {
+                "enabled": true,
+                "id": "spicetify"
+            },
+            {
+                "enabled": true,
+                "id": "code"
+            },
+            {
+                "enabled": true,
+                "id": "steam"
             }
         ],
         "enableUserTheming": true
     },
     "ui": {
-        "boxBorderEnabled": false,
+        "boxBorderEnabled": true,
         "fontDefault": "Adwaita Sans",
         "fontDefaultScale": 1,
         "fontFixed": "monospace",
         "fontFixedScale": 1,
-        "panelBackgroundOpacity": 0.9500000000000001,
+        "panelBackgroundOpacity": 0.93,
         "panelsAttachedToBar": false,
         "scrollbarAlwaysVisible": false,
         "settingsPanelMode": "centered",
@@ -754,7 +765,7 @@
         "favorites": [
         ],
         "fillColor": "#000000",
-        "fillMode": "center",
+        "fillMode": "crop",
         "hideWallpaperFilenames": false,
         "linkLightAndDarkWallpapers": false,
         "monitorDirectories": [
@@ -764,9 +775,9 @@
                 "wallpaper": ""
             }
         ],
-        "overviewBlur": 0.4,
+        "overviewBlur": 1,
         "overviewEnabled": false,
-        "overviewTint": 0.6,
+        "overviewTint": 1,
         "panelPosition": "follow_bar",
         "randomIntervalSec": 300,
         "setWallpaperOnAllMonitors": true,

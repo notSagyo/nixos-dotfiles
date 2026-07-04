@@ -3,5 +3,4 @@
 
 spawn-at-startup "xwayland-satellite" // Only if X11 apps needed, required for eg. Discord
 spawn-sh-at-startup "/usr/lib/polkit-kde-authentication-agent-1" // Polkit
-
 spawn-sh-at-startup "env > /tmp/niri-env.txt"

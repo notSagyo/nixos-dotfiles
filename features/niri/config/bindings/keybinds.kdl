@@ -2,26 +2,27 @@ include "./launch.kdl"
 include "./tiling.kdl"
 include "./noctalia.kdl"
 
-binds { // ────────────── Keybindings ────────────── https://github.com/YaLTeR/niri/wiki/Configuration:-Key-Bindings
-  MOD+SHIFT+SLASH       { show-hotkey-overlay; }
+// ────────────── Keybindings ────────────── https://github.com/YaLTeR/niri/wiki/Configuration:-Key-Bindings
+binds {
+  MOD+SHIFT+SLASH      { show-hotkey-overlay; }
 
-  XF86AUDIORAISEVOLUME                allow-when-locked=true { spawn-sh "wpctl set-volume @DEFAULT_AUDIO_SINK@ 0.05+ -l 1.5"; }
-  XF86AUDIOLOWERVOLUME                allow-when-locked=true { spawn-sh "wpctl set-volume @DEFAULT_AUDIO_SINK@ 0.05-"; }
-  XF86AUDIOMUTE                       allow-when-locked=true { spawn-sh "wpctl set-mute @DEFAULT_AUDIO_SINK@ toggle"; }
-  XF86AUDIOMICMUTE                    allow-when-locked=true { spawn-sh "wpctl set-mute @DEFAULT_AUDIO_SOURCE@ toggle"; }
+  XF86AUDIORAISEVOLUME allow-when-locked=true { spawn-sh "wpctl set-volume @DEFAULT_AUDIO_SINK@ 0.05+ -l 1.5"; }
+  XF86AUDIOLOWERVOLUME allow-when-locked=true { spawn-sh "wpctl set-volume @DEFAULT_AUDIO_SINK@ 0.05-"; }
+  XF86AUDIOMUTE        allow-when-locked=true { spawn-sh "wpctl set-mute @DEFAULT_AUDIO_SINK@ toggle"; }
+  XF86AUDIOMICMUTE     allow-when-locked=true { spawn-sh "wpctl set-mute @DEFAULT_AUDIO_SOURCE@ toggle"; }
 
   // ─── Screenshots ───
-  Print { screenshot; }
-  Ctrl+Print { screenshot-screen; }
-  Alt+Print { screenshot-window; }
+  PRINT                { screenshot; }
+  CTRL+PRINT           { screenshot-screen; }
+  ALT+PRINT            { screenshot-window; }
 
   // ─── Emergency Escape Key ───
   // Use this when a fullscreen app blocks your keybinds.
   // It disables any active keyboard shortcut inhibitor, restoring control.
-  MOD+CAPS_LOCK                       allow-inhibiting=false { toggle-keyboard-shortcuts-inhibit; }
+  MOD+CAPS_LOCK        allow-inhibiting=false { toggle-keyboard-shortcuts-inhibit; }
 
   // ─── Exit / Power ───
-  CTRL+ALT+DELETE                     { quit; } // Also quits Niri
-  MOD+SHIFT+P                         { power-off-monitors; } // Turn off screens (useful for OLED or privacy)
-  MOD+O                               repeat=false { toggle-overview; }
+  CTRL+ALT+DELETE      { quit; } // Also quits Niri
+  MOD+SHIFT+P          { power-off-monitors; } // Turn off screens (useful for OLED or privacy)
+  MOD+O                repeat=false { toggle-overview; }
 }

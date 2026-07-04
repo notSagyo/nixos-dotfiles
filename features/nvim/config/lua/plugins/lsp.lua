@@ -3,6 +3,7 @@ return {
     "neovim/nvim-lspconfig",
     opts = {
       servers = {
+        jsonls = { mason = false },
         nil_ls = {
           mason = false,
           -- Treesitter provides better syntax highlight. Disabled to not override treesitter.

@@ -1,12 +1,14 @@
 binds {
   // ─── Applications ───
-  MOD+RETURN          hotkey-overlay-title="Open Terminal: Foot" { spawn "foot"; }
-  MOD+CTRL+ALT+RETURN hotkey-overlay-title="Open Terminal: Alacritty" { spawn "alacritty"; }
-  MOD+CTRL+RETURN     hotkey-overlay-title="Open App Launcher: noctalia launcher" { spawn-sh "noctalia-shell ipc call launcher toggle"; }
   MOD+Q               hotkey-overlay-title="Open Browser: Zen" { spawn "nirirun" "-s" "zen-beta"; }
-  MOD+E               hotkey-overlay-title="Open Explorer: Yazi" { spawn-sh "nirirun -s $TERMINAL --app-id yazi -e yazi"; }
+  MOD+D               hotkey-overlay-title="Open Discord" { spawn "nirirun" "discord"; }
   MOD+W               hotkey-overlay-title="Open Editor: Neovim" { spawn-sh "nirirun -s $TERMINAL --app-id vim -e vim";}
-  MOD+D               { spawn "nirirun" "discord"; }
+  MOD+E               hotkey-overlay-title="Open Explorer: Yazi" { spawn-sh "nirirun -s $TERMINAL --app-id yazi -e yazi"; }
+  MOD+G               hotkey-overlay-title="Open Games: Steam" { spawn "nirirun" "-s" "steam"; }
+  MOD+R               hotkey-overlay-title="Open Resources Monitor: Btop" { spawn-sh "nirirun -s $TERMINAL -e btop"; }
+  MOD+S               hotkey-overlay-title="Open Spotify" { spawn "nirirun" "spotify"; }
+  MOD+CTRL+ALT+RETURN hotkey-overlay-title="Open Terminal: Alacritty" { spawn "alacritty"; }
+  MOD+RETURN          hotkey-overlay-title="Open Terminal: Foot" { spawn "foot"; }
 
   // Please choose your own file manager.
   MOD+SHIFT+E         hotkey-overlay-title="File Manager: Nautilus" { spawn "nautilus"; }

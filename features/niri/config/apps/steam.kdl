@@ -1,0 +1,23 @@
+// Main window
+window-rule {
+  match app-id="steam" title="^Steam$"
+  default-column-width { proportion 0.8; }
+  open-focused false
+}
+
+// Friends
+window-rule {
+  match app-id="steam" title="Friends"
+  default-column-width { proportion 0.2; }
+}
+
+// Notifications
+window-rule {
+  match app-id="steam" title="^notificationtoasts_\\d+_desktop$"
+
+  open-floating true
+  open-focused false
+
+  geometry-corner-radius 0
+  default-floating-position x=0 y=0 relative-to="bottom-right"
+}

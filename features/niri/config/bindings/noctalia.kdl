@@ -1,13 +1,16 @@
 binds {
-  MOD+XF86PowerOff      hotkey-overlay-title="Lock Screen: noctalia lock" { spawn-sh "noctalia-shell ipc call lockScreen lock"; }
-  MOD+P                 hotkey-overlay-title="Noctalia: pomodoro" { spawn "noctalia-shell" "ipc" "call" "plugin:pomodoro" "toggle"; }
-  MOD+I                 hotkey-overlay-title="Noctalia: timer" { spawn "noctalia-shell" "ipc" "call" "plugin:timer" "toggle"; }
-  MOD+B                 { spawn "noctalia-shell" "ipc" "call" "powerProfile" "cycle"; }
-
   // ─── Launcher ───
-  MOD+PERIOD            { spawn "noctalia-shell" "ipc" "call" "launcher" "emoji"; }
-  MOD+SPACE             { spawn "noctalia-shell" "ipc" "call" "launcher" "toggle"; }
-  MOD+V                 hotkey-overlay-title="Noctalia: clipboard" { spawn "noctalia-shell" "ipc" "call" "launcher" "clipboard"; }
+  MOD+V                 hotkey-overlay-title="Noctalia: Clipboard" { spawn "noctalia-shell" "ipc" "call" "launcher" "clipboard"; }
+  MOD+PERIOD            hotkey-overlay-title="Noctalia: Emoji" { spawn "noctalia-shell" "ipc" "call" "launcher" "emoji"; }
+  MOD+SPACE             hotkey-overlay-title="Noctalia: Launcher" { spawn "noctalia-shell" "ipc" "call" "launcher" "toggle"; }
+  MOD+N                 hotkey-overlay-title="Noctalia: Notifications" { spawn "noctalia-shell" "ipc" "call" "notifications" "toggleHistory"; }
+  MOD+P                 hotkey-overlay-title="Noctalia: Pomodoro" { spawn "noctalia-shell" "ipc" "call" "plugin:pomodoro" "toggle"; }
+  MOD+B                 hotkey-overlay-title="Noctalia: Power Profile" { spawn "noctalia-shell" "ipc" "call" "powerProfile" "cycle"; }
+  MOD+I                 hotkey-overlay-title="Noctalia: Timer" { spawn "noctalia-shell" "ipc" "call" "plugin:timer" "toggle"; }
+
+  // TODO: Prob. wrong key
+  // MOD+XF86PowerOff      hotkey-overlay-title="Noctalia: Lock" { spawn-sh "noctalia-shell ipc call lockScreen lock"; }
+
 
   // ─── Brightness Controls ───
   XF86MONBRIGHTNESSUP   { spawn "noctalia-shell" "ipc" "call" "brightness" "increase"; }

@@ -2,6 +2,7 @@
   imports = [
     ./hardware-configuration.nix
     ../common/default.nix
+    ../common/extra.nix
     ../../features/niri
   ];
 
@@ -15,7 +16,7 @@
     FLAKE = "/home/${config.user}/.dotfiles";
   };
 
-  # TODO: Remove if DL speed improves from nix official cache.
+  #TODO: Remove if DL speed improves from nix official cache.
   nix.settings.substituters = ["https://aseipp-nix-cache.global.ssl.fastly.net"];
 
   services = {
